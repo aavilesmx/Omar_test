@@ -11,18 +11,16 @@
   <p><strong>Creado por:</strong> {{ incidente.creadoPor }}</p>
   <p><strong>Fecha:</strong> {{ incidente.fechaCreacion }}</p>
 
-  <!-- ──────────────────────────────────────────────────────────────────── -->
-  <!-- TASK FOR THE CANDIDATE                                               -->
-  <!-- Display the list of notes (incidente.notas) here.                   -->
-  <!--                                                                      -->
-  <!-- Each note (NotaDTO) has: id, texto, creadoPor, fechaCreacion.       -->
-  <!--                                                                      -->
-  <!-- Requirements:                                                        -->
-  <!--   1. Show a heading "Notas del incidente".                          -->
-  <!--   2. If there are no notes, show: "Sin notas registradas."          -->
-  <!--   3. If there are notes, render them in a list using *ngFor.        -->
-  <!--      Display texto, creadoPor, and fechaCreacion for each note.     -->
-  <!-- ──────────────────────────────────────────────────────────────────── -->
+  <h3>Notas del incidente</h3>
+  <div *ngIf="!incidente.notas || incidente.notas.length === 0" class="empty-state">
+    Sin notas registradas.
+  </div>
+  <div *ngIf="incidente.notas && incidente.notas.length > 0" class="notes-list">
+    <div *ngFor="let nota of incidente.notas" class="note-item">
+      <p><strong>{{ nota.creadoPor }}</strong> - {{ nota.fechaCreacion }}</p>
+      <p>{{ nota.texto }}</p>
+    </div>
+  </div>
 
   <hr />
 

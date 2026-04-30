@@ -13,13 +13,16 @@ export class IncidenteService {
 
   private readonly API_URL = 'http://localhost:8080/incidentes';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   /**
    * Queries an incident by UUID and organisation ID.
    */
+
+
+  // Estemetodo tenia un GET se corrigio por un POST
   consultarIncidente(form: FormConsultaIncidente): Observable<IncidenteDTO> {
-    return this.http.get<IncidenteDTO>(`${this.API_URL}/consultar`);
+    return this.http.post<IncidenteDTO>(`${this.API_URL}/consultar`, form);
   }
 
   /**

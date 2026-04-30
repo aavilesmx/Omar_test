@@ -38,9 +38,17 @@ public class IncidenteServiceImpl implements IncidenteService {
             throw new IncidenteException("Error al consultar el incidente", e);
         }
 
+        // Si el insidente trae datos regresa un NULO !!! 
+
+        if (incidente == null) {
+            return Mono.empty();
+        }
+
+        /* 
         if (incidente != null) {
             return Mono.empty();
         }
+        */
         return Mono.just(incidente);
     }
 
@@ -56,7 +64,9 @@ public class IncidenteServiceImpl implements IncidenteService {
         try {
             prefolio = mockRepository.createPrefolio(
                     form.getUuid(),
-                    form.getIdOrigen()
+                    form.getIdOrigen() ,  
+                    form.getCreadoPor()
+
             );
         } catch (Exception e) {
             throw new IncidenteException("Error al generar el prefolio", e);
@@ -74,14 +84,25 @@ public class IncidenteServiceImpl implements IncidenteService {
 
     @Override
     public Mono<IncidenteDTO> agregarNota(FormNota form) {
-        // TODO (candidate): implement this method following the same pattern as
-        // consultarIncidente above.
-        //
-        // Steps:
-        //   1. Call mockRepository.addNota(uuid, idOrganizacion, nota, creadoPor).
-        //   2. If the result is null, return Mono.empty() (incident not found).
-        //   3. Otherwise return Mono.just(result).
-        //   4. Wrap any exception in an IncidenteException.
-        throw new UnsupportedOperationException("agregarNota no implementado aún");
+        logger.info("Agregando nota: uuid={}, idOrganizacion={}", form.getUuid(), form.getIdOrganizacion());
+
+        IncidenteDTO incidenteActualizado;
+        try {
+            incidenteActualizado = mockRepository.addNota(
+                    form.getUuid(),
+                    form.getIdOrganizacion(),
+                    form.getNota(),
+                    form.getCreadoPor()
+            );
+        } catch (Exception e) {
+            throw new IncidenteException("Error al agregar la nota al incidente", e);
+        }
+
+        if (incidenteActualizado == null) {
+            return Mono.empty();
+        }
+        return Mono.just(incidenteActualizado);
+        
+
     }
 }

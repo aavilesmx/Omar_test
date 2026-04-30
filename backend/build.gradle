@@ -6,7 +6,14 @@ plugins {
 
 group = 'com.promad'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '17'
+
+/// Fix: Spring Boot 3.2.3 requires Java 17 or later, so we need to set the source and target compatibility to Java 17.
+/// Agregar Java{} Seccion.
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
 
 repositories {
     mavenCentral()

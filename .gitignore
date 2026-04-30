@@ -1,0 +1,72 @@
+# Node / Angular
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# Angular build output
+/dist/
+/build/
+/.angular/
+
+# TypeScript
+*.tsbuildinfo
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Java / Gradle
+/backend/.gradle/
+/backend/build/
+/backend/out/
+/backend/*.iml
+
+# Optional Java eclipse/maven
+*.class
+*.jar
+*.war
+*.ear
+
+# Coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/
+
+# Lock files
+npm-shrinkwrap.json
+
+# Other
+*.cache
+*/.cache
+
+# Angular specific
+/frontend/.angular/
+/frontend/dist/
+/frontend/node_modules/
+
+# Backend specific
+/backend/.gradle/
+/backend/build/
+/backend/bin/
+/backend/target/

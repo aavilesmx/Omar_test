@@ -61,11 +61,24 @@ public class ValidarFormService {
     // validarNota — TO BE IMPLEMENTED BY THE CANDIDATE
     // ──────────────────────────────────────────────────────────────────────────
 
+
     public Mono<String> validarNota(FormNota form) {
-        // TODO (candidate): validate that uuid, idOrganizacion, nota, and creadoPor
-        // are not null or blank.  Follow the same pattern as validarConsultaIncidente
-        // and validarPrefolio above.
-        return null; // placeholder — replace with real validation
+        List<String> errores = new ArrayList<>();
+
+        if (form.getUuid() == null || form.getUuid().isBlank()) {
+            errores.add("uuid no debe ser nulo o vacío");
+        }
+        if (form.getIdOrganizacion() == null) {
+            errores.add("idOrganizacion no debe ser nulo");
+        }
+        if (form.getNota() == null || form.getNota().isBlank()) {
+            errores.add("nota no debe ser nulo o vacío");
+        }
+        if (form.getCreadoPor() == null || form.getCreadoPor().isBlank()) {
+            errores.add("creadoPor no debe ser nulo o vacío");
+        }
+        
+        return buildResponse(errores);
     }
 
     // ──────────────────────────────────────────────────────────────────────────

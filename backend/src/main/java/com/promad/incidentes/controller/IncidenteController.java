@@ -78,16 +78,17 @@ public class IncidenteController {
     @Operation(summary = "Agrega una nota a un incidente existente")
     @PostMapping("/notas")
     public Mono<ResponseEntity<Object>> agregarNota(@RequestBody FormNota form) {
-        // TODO (candidate): implement this endpoint following the same pattern
-        // as consultarIncidente above.
-        //
-        // Steps:
-        //   1. Call validarFormService.validarNota(form); if not null → return 400.
-        //   2. Call incidenteService.agregarNota(form).
-        //   3. Map the result to ResponseEntity.ok() with the updated IncidenteDTO.
-        //   4. Use .defaultIfEmpty(...) to return 404 if the incident does not exist.
-        //
-        return Mono.just(ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
-                .body((Object) "Endpoint no implementado — tarea del candidato"));
+        Mono<String> validacion = validarFormService.validarNota(form);
+        if (validacion != null) {
+            return validacion.map(err -> ResponseEntity.badRequest().body((Object) err));
+        }
+
+        return incidenteService.agregarNota(form)
+                .map(incidente -> ResponseEntity.ok().body((Object) incidente))
+                .defaultIfEmpty(ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body("Error al agregar la nota"));
     }
-}
+
+   }
+        
+
