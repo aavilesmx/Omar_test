@@ -1,0 +1,47 @@
+<div class="container" *ngIf="incidente">
+
+  <button (click)="volver()">← Volver</button>
+
+  <h2>{{ incidente.folio }}</h2>
+  <p><strong>Motivo:</strong> {{ incidente.motivo }}</p>
+  <p><strong>Estado:</strong> {{ incidente.estado }}</p>
+  <p><strong>Prioridad:</strong> {{ incidente.prioridad }}</p>
+  <p><strong>Dirección:</strong> {{ incidente.direccion }}</p>
+  <p><strong>Organización:</strong> {{ incidente.idOrganizacion }}</p>
+  <p><strong>Creado por:</strong> {{ incidente.creadoPor }}</p>
+  <p><strong>Fecha:</strong> {{ incidente.fechaCreacion }}</p>
+
+  <!-- ──────────────────────────────────────────────────────────────────── -->
+  <!-- TASK FOR THE CANDIDATE                                               -->
+  <!-- Display the list of notes (incidente.notas) here.                   -->
+  <!--                                                                      -->
+  <!-- Each note (NotaDTO) has: id, texto, creadoPor, fechaCreacion.       -->
+  <!--                                                                      -->
+  <!-- Requirements:                                                        -->
+  <!--   1. Show a heading "Notas del incidente".                          -->
+  <!--   2. If there are no notes, show: "Sin notas registradas."          -->
+  <!--   3. If there are notes, render them in a list using *ngFor.        -->
+  <!--      Display texto, creadoPor, and fechaCreacion for each note.     -->
+  <!-- ──────────────────────────────────────────────────────────────────── -->
+
+  <hr />
+
+  <h3>Agregar nota</h3>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+
+  <label>Texto de la nota</label>
+  <textarea [(ngModel)]="nuevaNota" rows="3" placeholder="Escribe la nota aquí..."></textarea>
+
+  <label>Operador</label>
+  <input [(ngModel)]="creadoPor" />
+
+  <button (click)="agregarNota()" [disabled]="loading">
+    {{ loading ? 'Guardando...' : 'Agregar nota' }}
+  </button>
+
+</div>
+
+<div *ngIf="!incidente" class="container">
+  <p>Cargando incidente...</p>
+</div>

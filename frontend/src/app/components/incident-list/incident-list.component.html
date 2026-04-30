@@ -1,0 +1,29 @@
+<div class="container">
+  <h2>Consulta de Incidente</h2>
+
+  <div class="search-form">
+    <label>UUID (organización)</label>
+    <input [(ngModel)]="uuid" placeholder="Ej: org-001" />
+
+    <label>ID Organización</label>
+    <input [(ngModel)]="idOrganizacion" placeholder="Ej: ORG-CDMX" />
+
+    <button (click)="buscar()" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Buscar' }}
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="incidente" class="incident-card">
+    <h3>{{ incidente.folio }}</h3>
+    <p><strong>Motivo:</strong> {{ incidente.motivo }}</p>
+    <p><strong>Estado:</strong> {{ incidente.estado }}</p>
+    <p><strong>Prioridad:</strong> {{ incidente.prioridad }}</p>
+    <p><strong>Dirección:</strong> {{ incidente.direccion }}</p>
+    <p><strong>Creado por:</strong> {{ incidente.creadoPor }}</p>
+    <p><strong>Fecha:</strong> {{ incidente.fechaCreacion }}</p>
+
+    <button (click)="verDetalle(incidente)">Ver detalle y notas →</button>
+  </div>
+</div>
